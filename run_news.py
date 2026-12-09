@@ -155,6 +155,15 @@ if score_start >= 0 and score_end > score_start:
             continue
         if any(x in text_blob for x in ("광고", "협찬", "체험단", "구인구직", "채용공고")):
             continue
+        # Exclude relationship gossip, TV-recap and private-life sensational stories.
+        if any(x in headline for x in ("연애", "남친", "여친", "불륜", "유산까지", "국제결혼 준비", "사건반장", "이별 통보", "결혼 폭로")):
+            continue
+        # Promote substantive local projects with a confirmed date, budget,
+        # capacity or measurable regional impact.
+        local_project_terms = ("불꽃축제", "공항 확장", "터미널 확장", "철도 개통", "역세권 개발", "재개발", "재건축", "산업단지 조성")
+        local_project_facts = ("사업비", "억원", "개최", "착공", "개통", "수용 능력", "관람석", "투자")
+        if any(x in headline for x in local_project_terms) and any(x in raw_text for x in local_project_facts):
+            article["_priority_local_project"] = True
         headline = title.lower()
         if any(x in headline for x in ("성과공유회", "성과 공유회", "성과보고회", "성과 보고회", "우수사례 발표", "시상식", "대상 수상", "최우수상", "방문객 몰려", "김광규")):
             continue

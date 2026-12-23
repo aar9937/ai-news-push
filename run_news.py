@@ -79,7 +79,7 @@ if start >= 0 and end > start:
             print(f"    [Naver API HUB 실패, RSS 대체] {term}: {exc}")
     if not items:
         try:
-            response = requests.get("https://search.naver.com/search.naver", params={"where": "rss", "query": term}, headers={"User-Agent": "Mozilla/5.0 (compatible; NewsBot/1.0)"}, timeout=20)
+            response = requests.get("https://newssearch.naver.com/search.naver", params={"where": "rss", "query": term}, headers={"User-Agent": "Mozilla/5.0 (compatible; NewsBot/1.0)"}, timeout=20)
             response.raise_for_status()
             parsed = feedparser.parse(response.content)
             for entry in parsed.entries:

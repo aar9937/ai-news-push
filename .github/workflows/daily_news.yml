@@ -7,6 +7,12 @@ on:
     - cron: '10 17 * * *'
       timezone: 'Asia/Seoul'
   workflow_dispatch:
+    inputs:
+      test_link:
+        description: '기사 링크 표시 테스트만 발송'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,7 +43,31 @@ jobs:
           # main.py still imports these modules at startup even though AI scoring is disabled in run_news.py.
           pip install feedparser requests google-genai openai
 
+      - name: Send article-link layout test
+        if: ${{ inputs.test_link }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          text = (
+              '🧪 <b>뉴스봇 링크 표시 테스트</b>\\n\\n'
+              '🔗 <a href="https://www.reuters.com/"><b>기사 원문 바로 열기</b></a>\\n'
+              '이 위치와 글씨 크기로 링크가 표시됩니다.\\n\\n'
+              '<i>테스트 메시지입니다. 실제 뉴스 수집 및 발송 기록은 변경하지 않습니다.</i>'
+          )
+          response = requests.post(
+              f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
+              json={'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': True},
+              timeout=30,
+          )
+          print('Telegram:', response.status_code, response.text[:300])
+          response.raise_for_status()
+          PY
+
       - name: Run news bot
+        if: ${{ !inputs.test_link }}
         env:
           RUN_MODE: digest
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

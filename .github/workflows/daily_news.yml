@@ -59,5 +59,8 @@ jobs:
             exit 0
           fi
           git commit -m "Update sent news history [skip ci]"
+          # run_news.py temporarily rewrites main.py in the working tree.
+          # Discard those generated edits before syncing the committed history.
+          git reset --hard HEAD
           git pull --rebase origin main
           git push origin HEAD:main

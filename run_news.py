@@ -24,6 +24,18 @@ s = s.replace(
     1,
 )
 
+# Move the article link to the top and make its label easier to tap.
+s = s.replace(
+    '        f"• {summary}",\\n',
+    '        f"🔗 <a href=\\\"{link}\\\"><b>기사 원문 바로 열기</b></a>" if link else "",\\n        f"• {summary}",\\n',
+    1,
+)
+s = s.replace(
+    '    if link:\\n        lines.append(f"  <a href=\\\"{link}\\\">기사 보기</a>")\\n',
+    '',
+    1,
+)
+
 old_loader = '''def load_topics():
     topics = load_json(CONFIG_FILE, [])
     if not isinstance(topics, list) or not topics:

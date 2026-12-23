@@ -66,46 +66,48 @@ if start >= 0 and end > start:
     naver_func = '''def fetch_naver_news(term, lookback_hours, sent_fingerprints, sent_titles):
     cutoff = datetime.now(KST) - timedelta(hours=lookback_hours)
     results = []
-    items = []
-    if NAVER_CLIENT_ID and NAVER_CLIENT_SECRET:
-        try:
-            headers = {"X-NCP-APIGW-API-KEY-ID": NAVER_CLIENT_ID, "X-NCP-APIGW-API-KEY": NAVER_CLIENT_SECRET}
-            params = {"query": term, "display": min(100, max(10, ARTICLES_PER_SEARCH_TERM * 5)), "sort": "date"}
-            response = requests.get("https://naverapihub.apigw.ntruss.com/search/v1/news", headers=headers, params=params, timeout=20)
-            response.raise_for_status()
-            items = response.json().get("items", [])
-            print(f"    Naver API HUB {term}: {len(items)} raw")
-        except Exception as exc:
-            print(f"    [Naver API HUB 실패, RSS 대체] {term}: {exc}")
-    if not items:
-        try:
-            response = requests.get("https://newssearch.naver.com/search.naver", params={"where": "rss", "query": term}, headers={"User-Agent": "Mozilla/5.0 (compatible; NewsBot/1.0)"}, timeout=20)
-            response.raise_for_status()
-            parsed = feedparser.parse(response.content)
-            for entry in parsed.entries:
-                items.append({"title": getattr(entry, "title", ""), "description": getattr(entry, "summary", ""), "originallink": getattr(entry, "link", ""), "link": getattr(entry, "link", ""), "pubDate": getattr(entry, "published", ""), "_published_parsed": getattr(entry, "published_parsed", None)})
-            print(f"    Naver RSS {term}: {len(items)} raw")
-        except Exception as exc:
-            print(f"    [Naver RSS 실패] {term}: {exc}")
-            return []
-    for item in items:
-        title = clean_text(item.get("title", ""))
-        if not title or is_blocked_title(title) or candidate_is_old_duplicate(title, sent_fingerprints, sent_titles):
+    try:
+        response = requests.get(
+            "https://newssearch.naver.com/search.naver",
+            params={"where": "rss", "query": term},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; NewsBot/1.0)"},
+            timeout=20,
+        )
+        response.raise_for_status()
+        parsed = feedparser.parse(response.content)
+        print(f"    Naver RSS {term}: {len(parsed.entries)} raw")
+    except Exception as exc:
+        print(f"    [Naver RSS 실패] {term}: {exc}")
+        return []
+
+    for entry in parsed.entries:
+        title = clean_text(getattr(entry, "title", ""))
+        if not title or is_blocked_title(title):
+            continue
+        if candidate_is_old_duplicate(title, sent_fingerprints, sent_titles):
             continue
         published_dt = None
         try:
-            parsed = item.get("_published_parsed")
-            if parsed:
-                published_dt = datetime(*parsed[:6], tzinfo=ZoneInfo("UTC")).astimezone(KST)
-            elif item.get("pubDate"):
-                published_dt = parsedate_to_datetime(item.get("pubDate", "")).astimezone(KST)
+            published_dt = datetime(*entry.published_parsed[:6], tzinfo=ZoneInfo("UTC")).astimezone(KST)
         except Exception:
-            pass
+            try:
+                published_dt = parsedate_to_datetime(getattr(entry, "published", "")).astimezone(KST)
+            except Exception:
+                pass
         if published_dt and published_dt < cutoff:
             continue
-        link = item.get("originallink") or item.get("link") or ""
+        link = getattr(entry, "link", "")
         domain = urlparse(link).netloc.replace("www.", "")
-        results.append(make_article(title=title, source=domain or "네이버 뉴스", summary=item.get("description", ""), link=link, published_dt=published_dt, matched_term=term, source_type="naver_news", is_official=False))
+        results.append(make_article(
+            title=title,
+            source=domain or "네이버 뉴스 RSS",
+            summary=clean_text(getattr(entry, "summary", "")),
+            link=link,
+            published_dt=published_dt,
+            matched_term=term,
+            source_type="naver_news",
+            is_official=False,
+        ))
         if len(results) >= ARTICLES_PER_SEARCH_TERM:
             break
     return results

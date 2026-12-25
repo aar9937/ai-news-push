@@ -391,5 +391,30 @@
     "min_score": 78,
     "urgent_enabled": true,
     "personal_only": false
+  },
+  {
+    "enabled": true,
+    "name": "🧪 미국 신흥 투자수단·초기시장",
+    "search_terms": [
+      "United States emerging investment vehicles early stage 2026 startup",
+      "US new asset class investment platform seed funding 2026",
+      "real world asset tokenization startup seed funding US",
+      "DePIN decentralized physical infrastructure network investment startup US",
+      "prediction markets new financial products startup funding United States",
+      "tokenized private equity secondary market startup US",
+      "decentralized science DeSci funding startup US",
+      "AI agent economy autonomous payments crypto startup funding US",
+      "onchain credit private credit tokenization startup funding",
+      "fractional ownership alternative assets startup United States",
+      "new derivatives market investment product launch US fintech",
+      "venture capital pre seed seed emerging financial infrastructure US"
+    ],
+    "lookback_hours": 72,
+    "max_articles": 4,
+    "rules": "미국에서 비트코인 초기처럼 아직 대중 투자자에게 널리 알려지지 않았고 시장·제도·거래 방식이 형성되는 초기 투자수단과 신흥 자산시장을 찾는다. 코인 가격 전망이나 이미 유명해진 비트코인·이더리움 시황은 제외한다. 다음 유형을 우선 추적한다: 실물자산 토큰화(RWA: 부동산·채권·펀드·비상장 지분의 토큰화), 예측시장(Prediction Markets), 탈중앙 물리 인프라(DePIN), 탈중앙 과학(DeSci), AI 에이전트의 자율 결제·거래 및 에이전트 경제, 온체인 사모대출·신용시장, 개인투자자용 비상장·대체자산 분할소유, 새 파생상품·거래소·금융 인프라. 이 목록에 한정하지 말고 미국에서 새로운 투자 계약·자산 소유권·수익배분·거래 방식이 처음 등장하는 분야도 발굴한다. 단순 기술 개발·AI 제품 출시·일반 스타트업 투자 유치는 제외하고, 실제로 투자자가 어떤 권리나 자산에 투자하는지, 수익 구조와 거래 방식이 무엇인지 확인되는 경우만 포함한다. 초기 단계 판단은 출시·규제 승인·거래량·기관 참여·기업 투자 단계 등의 근거로 구분한다: 실험·파일럿·프리시드/시드 단계는 '초기', 초기 상용화·시리즈 A/B는 '성장 초기', 대형 금융사 채택·대규모 거래량·광범위한 규제 편입은 '이미 확산'으로 표시한다. 사용자가 찾는 핵심은 초기 단계이므로 초기·성장 초기 기사를 우선하고 이미 확산된 분야는 비교·후속 변화가 있을 때만 포함한다. 기사마다 투자수단의 구조, 투자자가 실제로 보유하는 권리, 수익 발생 방식, 시장이 아직 초기라고 판단한 근거, 주요 기업·플랫폼, 최근 투자유치·거래 규모, 미국 규제기관(SEC·CFTC 등)의 규제 쟁점, 개인이 접근 가능한 방법과 최소 투자금이 확인되면 요약한다. 주식 종목 추천이나 매수 권유는 하지 않는다. 사기·폰지·무허가 증권·유동성 부족·토큰 락업·가격조작·규제 불확실성 등 핵심 위험도 함께 표시한다. 신뢰할 수 있는 미국 언론, 기업의 공식 발표, SEC·CFTC 등 규제기관 자료와 VC 리서치를 우선하며 출처가 불분명한 홍보성 게시물은 제외한다.",
+    "priority": 9,
+    "min_score": 78,
+    "urgent_enabled": false,
+    "personal_only": false
   }
 ]
